@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海杜区社交网入口_海杜区本地社交平台_海杜区邻里互动社区</title>
+<meta name="description" content="海杜区社交网入口是海杜区本地社交与邻里互动的一站式门户，提供入口指引、社区动态、活动报名与生活服务信息。">
+<meta name="keywords" content="海杜区社交网入口,海杜区本地社交,海杜区邻里社区,海杜区生活平台">
+<meta name="author" content="海杜区社交网">
+<meta property="og:title" content="海杜区社交网入口_海杜区本地社交平台_海杜区邻里互动社区">
+<meta property="og:description" content="海杜区社交网入口，汇聚本地动态、邻里互助、兴趣圈层与线下活动，给海杜区居民更近的连接。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#1f6f8b;
+  --brand-dark:#14505f;
+  --brand-light:#e3f1f6;
+  --accent:#e07a3f;
+  --accent-soft:#fbe9dd;
+  --ink:#1b2a31;
+  --ink-2:#41545d;
+  --line:#d7e3e8;
+  --bg:#f6fafb;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 24px rgba(27,42,49,.08);
+  --shadow-hover:0 14px 34px rgba(27,42,49,.14);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{text-decoration:underline;}
+button{font-family:inherit;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px;}
+.wrap{width:min(1180px,92vw);margin-inline:auto;}
+.skip-link{
+  position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;
+  padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0;
+}
+.skip-link:focus{left:0;}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.7rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:800;font-size:1.15rem;color:var(--brand-dark);
+  letter-spacing:.5px;
+}
+.logo-mark{
+  width:36px;height:36px;border-radius:10px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .7rem;
+  font-size:1rem;cursor:pointer;font-weight:600;
+}
+.main-nav ul{
+  list-style:none;display:flex;gap:.25rem;margin:0;padding:0;flex-wrap:wrap;
+}
+.main-nav a{
+  display:block;padding:.45rem .8rem;border-radius:999px;
+  font-size:.94rem;color:var(--ink-2);font-weight:600;transition:background .2s,color .2s;
+}
+.main-nav a:hover,.main-nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.main-nav a[aria-current="page"]{background:var(--brand);color:#fff;}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#11414f 0%,#1f6f8b 55%,#2c8ba8 100%);
+  color:#fff;padding:4rem 0 3.5rem;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
+  background:radial-gradient(circle at 30% 0%,rgba(255,255,255,.18),transparent 60%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.25;margin:0 0 1rem;font-weight:800;
+}
+.hero h1 span{color:#ffd9b8;}
+.hero p.lead{
+  font-size:clamp(.98rem,1.6vw,1.12rem);color:#dceef4;margin:0 0 1.6rem;max-width:46ch;
+}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.96rem;
+  border:2px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 20px rgba(224,122,63,.35);}
+.btn-primary:hover{background:#c96a32;transform:translateY(-2px);text-decoration:none;}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;}
+.hero-panel{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
+  border-radius:20px;padding:1.4rem;backdrop-filter:blur(6px);
+}
+.hero-panel h2{font-size:1.05rem;margin:0 0 .8rem;color:#fff;}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;}
+.stat{background:rgba(255,255,255,.1);border-radius:12px;padding:.8rem;}
+.stat strong{display:block;font-size:1.4rem;color:#ffd9b8;line-height:1.2;}
+.stat span{font-size:.82rem;color:#d9eaf1;}
+
+/* Section base */
+section{padding:3.4rem 0;}
+.section-head{margin-bottom:2rem;max-width:70ch;}
+.section-head h2{
+  font-size:clamp(1.35rem,2.6vw,1.9rem);margin:0 0 .6rem;font-weight:800;color:var(--brand-dark);
+}
+.section-head p{margin:0;color:var(--ink-2);}
+.eyebrow{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.5px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:.4rem;
+}
+
+/* Entry guide cards */
+.entry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;}
+.entry-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.4rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+  position:relative;overflow:hidden;
+}
+.entry-card::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--brand);transform:scaleY(0);
+  transform-origin:top;transition:transform .25s;
+}
+.entry-card:hover,.entry-card:focus-within{
+  transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#bcd8e2;
+}
+.entry-card:hover::before{transform:scaleY(1);}
+.entry-card h3{margin:0 0 .5rem;font-size:1.08rem;color:var(--brand-dark);}
+.entry-card p{margin:0 0 .9rem;color:var(--ink-2);font-size:.95rem;}
+.tag-row{display:flex;gap:.4rem;flex-wrap:wrap;}
+.tag{
+  font-size:.75rem;font-weight:700;padding:.18rem .6rem;border-radius:999px;
+  background:var(--brand-light);color:var(--brand-dark);
+}
+.tag.alt{background:var(--accent-soft);color:#a9531f;}
+
+/* Search & filter */
+.toolbar{
+  display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1rem;box-shadow:var(--shadow);margin-bottom:1.6rem;
+}
+.search-box{flex:1 1 260px;display:flex;gap:.5rem;}
+.search-box input{
+  flex:1;padding:.6rem .9rem;border-radius:10px;border:1px solid var(--line);
+  font-size:.95rem;color:var(--ink);background:#fbfdfe;
+}
+.search-box input::placeholder{color:#8aa0aa;}
+.search-box button{
+  padding:.6rem 1.1rem;border-radius:10px;border:none;background:var(--brand);color:#fff;
+  font-weight:700;cursor:pointer;transition:background .2s;
+}
+.search-box button:hover{background:var(--brand-dark);}
+.filter-chips{display:flex;gap:.45rem;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  padding:.4rem .9rem;border-radius:999px;font-size:.86rem;font-weight:600;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+
+/* Post list */
+.post-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;}
+.post{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s;
+}
+.post:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.post-media{aspect-ratio:16/9;overflow:hidden;background:var(--brand-light);}
+.post-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.post:hover .post-media img{transform:scale(1.05);}
+.post-body{padding:1.1rem 1.2rem 1.2rem;display:flex;flex-direction:column;gap:.55rem;flex:1;}
+.post-meta{display:flex;gap:.6rem;align-items:center;font-size:.78rem;color:#71868f;font-weight:600;}
+.post-body h3{margin:0;font-size:1.05rem;line-height:1.4;}
+.post-body p{margin:0;color:var(--ink-2);font-size:.93rem;}
+.post-actions{
+  display:flex;gap:.5rem;align-items:center;margin-top:auto;padding-top:.7rem;flex-wrap:wrap;
+}
+.action-btn{
+  display:inline-flex;align-items:center;gap:.3rem;
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:.34rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:all .18s;
+}
+.action-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.action-btn.liked{background:var(--accent);border-color:var(--accent);color:#fff;}
+.action-btn.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);}
+.empty-note{
+  grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2rem;
+  background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+}
+
+/* Split feature */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.4rem;align-items:center;}
+.split img{border-radius:20px;box-shadow:var(--shadow);}
+.check-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.65rem;}
+.check-list li{
+  display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem;color:var(--ink-2);
+}
+.check-list li::before{
+  content:"✓";flex:none;width:22px;height:22px;border-radius:50%;
+  background:var(--brand-light);color:var(--brand-dark);
+  display:grid;place-items:center;font-size:.78rem;font-weight:900;margin-top:.18rem;
+}
+
+/* Timeline / activity */
+.timeline{list-style:none;margin:0;padding:0;position:relative;}
+.timeline::before{
+  content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line);
+}
+.timeline li{position:relative;padding-left:2.2rem;padding-bottom:1.5rem;}
+.timeline li:last-child{padding-bottom:0;}
+.timeline li::before{
+  content:"";position:absolute;left:3px;top:.55rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline time{display:block;font-size:.8rem;font-weight:800;color:var(--accent);letter-spacing:.5px;}
+.timeline h3{margin:.15rem 0 .3rem;font-size:1.02rem;}
+.timeline p{margin:0;font-size:.93rem;color:var(--ink-2);}
+
+/* Stats band */
+.band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:24px;padding:2.2rem;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;
+}
+.band strong{display:block;font-size:clamp(1.4rem,3vw,2rem);color:#ffd9b8;line-height:1.2;}
+.band span{font-size:.88rem;color:#d3e8ef;}
+
+/* FAQ */
+.faq{display:grid;gap:.75rem;max-width:860px;margin-inline:auto;}
+.faq details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:.9rem 1.1rem;box-shadow:var(--shadow);
+}
+.faq summary{
+  cursor:pointer;font-weight:700;color:var(--brand-dark);font-size:.98rem;
+  list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq summary::-webkit-details-marker{display:none;}
+.faq summary::after{content:"+";font-size:1.2rem;color:var(--accent);font-weight:800;transition:transform .2s;}
+.faq details[open] summary::after{transform:rotate(45deg);}
+.faq details p{margin:.7rem 0 0;color:var(--ink-2);font-size:.94rem;}
+
+/* CTA */
+.cta{
+  background:var(--card);border:1px solid var(--line);border-radius:24px;
+  padding:2.4rem;text-align:center;box-shadow:var(--shadow);
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.3rem,2.6vw,1.8rem);color:var(--brand-dark);}
+.cta p{margin:0 auto 1.4rem;color:var(--ink-2);max-width:60ch;}
+.cta-actions{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;}
+
+/* Footer */
+.site-footer{
+  background:#123742;color:#cfe3ea;padding:3rem 0 1.5rem;margin-top:1rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+.site-footer h3{color:#fff;font-size:1rem;margin:0 0 .8rem;}
+.site-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;}
+.site-footer a{color:#cfe3ea;font-size:.9rem;}
+.site-footer a:hover{color:#ffd9b8;}
+.site-footer p{font-size:.9rem;line-height:1.8;margin:0 0 .8rem;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  font-size:.82rem;color:#9fbcc6;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Back to top & toast */
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;
+  box-shadow:var(--shadow-hover);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,transform .25s;
+  z-index:90;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;opacity:0;visibility:hidden;transition:all .28s;z-index:200;
+  box-shadow:var(--shadow-hover);
+}
+.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);}
+
+/* Responsive */
+@media (max-width:1024px){
+  .entry-grid{grid-template-columns:repeat(2,1fr);}
+  .band{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex;align-items:center;gap:.35rem;}
+  .main-nav{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    box-shadow:var(--shadow);display:none;padding:.6rem 4vw 1rem;
+  }
+  .main-nav.open{display:block;}
+  .main-nav ul{flex-direction:column;gap:.15rem;}
+  .main-nav a{padding:.7rem .9rem;border-radius:10px;}
+  .hero{padding:2.6rem 0;}
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .post-grid{grid-template-columns:1fr;}
+  .split{grid-template-columns:1fr;}
+  .split .split-media{order:-1;}
+  .entry-grid{grid-template-columns:1fr;}
+  section{padding:2.4rem 0;}
+  .band{padding:1.6rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .cta{padding:1.8rem 1.2rem;}
+}
+@media (max-width:480px){
+  .hero-stats{grid-template-columns:1fr;}
+  .band{grid-template-columns:1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="海杜区社交网入口首页">
+      <span class="logo-mark" aria-hidden="true">海</span>
+      海杜区社交网入口
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="main-nav" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#entry" aria-current="page">入口指引</a></li>
+        <li><a href="#feed">社区动态</a></li>
+        <li><a href="#scenes">生活场景</a></li>
+        <li><a href="#calendar">活动日历</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#join">加入我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">海杜区本地社交门户</p>
+        <h1>找到<span>海杜区社交网入口</span>，让邻里关系近一步</h1>
+        <p class="lead">海杜区社交网入口把本地动态、邻里互助、兴趣圈层和线下活动聚合成一个清晰的门户页。无论是刚搬来海杜区的新住户，还是住了多年的老邻居，都能从这里快速进入属于自己的社区频道。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#entry">查看入口指引</a>
+          <a class="btn btn-ghost" href="#feed">浏览社区动态</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="海杜区社交网入口数据概览">
+        <h2>本周海杜区社交网入口热度</h2>
+        <div class="hero-stats">
+          <div class="stat"><strong>1.8万</strong><span>海杜区活跃邻里</span></div>
+          <div class="stat"><strong>126</strong><span>本周新增话题</span></div>
+          <div class="stat"><strong>9个</strong><span>街道分频道</span></div>
+          <div class="stat"><strong>4.9分</strong><span>入口体验满意度</span></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="entry">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Entry Guide</p>
+        <h2>海杜区社交网入口的三种进入方式</h2>
+        <p>海杜区社交网入口保持简洁、稳定、可直达。居民可以按自身的设备与使用习惯，选择网页端、移动端或线下服务点完成进入，避免在多个平台之间来回切换。</p>
+      </div>
+      <div class="entry-grid">
+        <article class="entry-card">
+          <h3>网页端入口</h3>
+          <p>适合使用电脑的居民。海杜区社交网入口在浏览器中即可打开，支持话题浏览、资料下载与活动报名，页面加载轻量，弱网环境下也能正常阅读。</p>
+          <div class="tag-row"><span class="tag">电脑优先</span><span class="tag alt">适合长文浏览</span></div>
+        </article>
+        <article class="entry-card">
+          <h3>移动端入口</h3>
+          <p>海杜区社交网入口针对手机竖屏做了专门适配，首页信息流、邻里留言和通知提醒都能单手操作，通勤路上也能快速查看社区的最新消息。</p>
+          <div class="tag-row"><span class="tag">随时查看</span><span class="tag alt">竖屏友好</span></div>
+        </article>
+        <article class="entry-card">
+          <h3>线下服务点</h3>
+          <p>海杜区各街道服务中心设有协助窗口，工作人员可帮助长辈完成注册与首次进入。现场提供图文指引卡，写明海杜区社交网入口的使用步骤与注意事项。</p>
+          <div class="tag-row"><span class="tag">首次注册</span><span class="tag alt">人工协助</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="feed" aria-labelledby="feedTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Community Feed</p>
+        <h2 id="feedTitle">海杜区社交网入口的社区动态</h2>
+        <p>这里的每一条内容都来自海杜区的真实生活场景。用下方搜索与标签可以快速过滤，找到你关心的街道话题、活动信息与生活提醒。</p>
+      </div>
+
+      <div class="toolbar" role="search" aria-label="社区动态搜索与筛选">
+        <div class="search-box">
+          <label for="searchInput" class="skip-link">搜索社区动态</label>
+          <input id="searchInput" type="search" placeholder="搜索关键词，例如：夜市、亲子、志愿" autocomplete="off">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+        <div class="filter-chips" role="group" aria-label="按标签筛选">
+          <button class="chip" data-chip="all" aria-pressed="true">全部</button>
+          <button class="chip" data-chip="邻里" aria-pressed="false">邻里</button>
+          <button class="chip" data-chip="活动" aria-pressed="false">活动</button>
+          <button class="chip" data-chip="生活" aria-pressed="false">生活</button>
+          <button class="chip" data-chip="公益" aria-pressed="false">公益</button>
+        </div>
+      </div>
+
+      <div class="post-grid" id="postGrid">
+        <article class="post" data-tags="邻里 生活" data-title="海杜区东湖街道夜间照明改造完成">
+          <div class="post-media">
+            <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=800&q=70" alt="海杜区东湖街道夜间路灯照明改造后的社区道路场景" loading="lazy">
+          </div>
+          <div class="post-body">
+            <div class="post-meta"><span>东湖街道</span><span>·</span><time datetime="2026-12-02">12月2日</time></div>
+            <h3>海杜区东湖街道夜间照明改造完成</h3>
+            <p>东湖街道三条支路的照明改造已通过验收，夜间通行亮度明显提升。居民可通过海杜区社交网入口提交新的照明反馈。</p>
+            <div class="post-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">♥ <span class="like-count">86</span></button>
+              <button class="action-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="action-btn copy-btn" type="button" data-copy="海杜区社交网入口·东湖街道夜间照明改造">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="活动 邻里" data-title="海杜区周末市集招募摊位">
+          <div class="post-media">
+            <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?auto=format&fit=crop&w=800&q=70" alt="海杜区周末市集摊位与居民挑选商品的现场照片" loading="lazy">
+          </div>
+          <div class="post-body">
+            <div class="post-meta"><span>中心广场</span><span>·</span><time datetime="2026-12-01">12月1日</time></div>
+            <h3>海杜区周末市集招募摊位</h3>
+            <p>本周末市集开放二十个居民摊位，手作、旧物与本地小吃均可报名。摊位名单将在海杜区社交网入口的活动日历中公布。</p>
+            <div class="post-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">♥ <span class="like-count">112</span></button>
+              <button class="action-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="action-btn copy-btn" type="button" data-copy="海杜区社交网入口·周末市集招募摊位">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="公益 邻里" data-title="海杜区旧衣回收箱新增四个点位">
+          <div class="post-media">
+            <img src="https://images.unsplash.com/photo-1567095761054-7a02e69e5c43?auto=format&fit=crop&w=800&q=70" alt="海杜区社区内的旧衣回收箱与居民投放衣物的场景" loading="lazy">
+          </div>
+          <div class="post-body">
+            <div class="post-meta"><span>北岸社区</span><span>·</span><time datetime="2026-11-30">11月30日</time></div>
+            <h3>海杜区旧衣回收箱新增四个点位</h3>
+            <p>新增点位分布在北岸社区、清河公园与两处公交枢纽。居民捐赠后可扫码记录，回收去向每月在海杜区社交网入口公开。</p>
+            <div class="post-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">♥ <span class="like-count">64</span></button>
+              <button class="action-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="action-btn copy-btn" type="button" data-copy="海杜区社交网入口·旧衣回收箱新增点位">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="post" data-tags="生活 活动" data-title="海杜区亲子阅读角开放预约">
+          <div class="post-media">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=70" alt="海杜区图书馆亲子阅读角中家长与孩子一起读书的画面" loading="lazy">
+          </div>
+          <div class="post-body">
+            <div class="post-meta"><span>区图书馆</span><span>·</span><time datetime="2026-11-29">11月29日</time></div>
+            <h3>海杜区亲子阅读角开放预约</h3>
+            <p>每周三、周六开放两场，每场限二十组家庭。通过海杜区社交网入口提交预约，现场以报名顺序安排座位。</p>
+            <div class="post-actions">
+              <button class="action-btn like-btn" type="button" aria-pressed="false">♥ <span class="like-count">97</span></button>
+              <button class="action-btn save-btn" type="button" aria-pressed="false">☆ 收藏</button>
+              <button class="action-btn copy-btn" type="button" data-copy="海杜区社交网入口·亲子阅读角开放预约">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes">
+    <div class="wrap split">
+      <div class="split-media">
+        <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=900&q=70" alt="海杜区居民在社区街道散步与交流的日常场景" loading="lazy">
+      </div>
+      <div>
+        <p class="eyebrow">Life Scenes</p>
+        <h2>海杜区社交网入口覆盖的生活场景</h2>
+        <p>一个入口是否好用，取决于它能不能落地到具体的生活里。海杜区社交网入口围绕居民每天都会遇到的事情来组织内容，从出门买菜到周末带孩子，都能找到对应的频道和讨论。</p>
+        <ul class="check-list">
+          <li>邻里互助：物品借用、临时照看、失物招领等信息集中发布，减少在多个群组里反复询问。</li>
+          <li>生活服务：停水停电通知、道路施工提醒、社区服务时间表集中呈现，避免漏看。</li>
+          <li>兴趣圈层：跑步、摄影、烘焙、棋类等小组设有入口直达，成员可以自主组织线下见面。</li>
+          <li>家长交流：学校通知、接送安排与亲子活动信息在海杜区社交网入口的家长频道同步更新。</li>
+          <li>长者关怀：重要通知采用大字号提示与语音播报，帮助不熟悉手机的居民获取信息。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="calendar" aria-labelledby="calendarTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Activity Calendar</p>
+        <h2 id="calendarTitle">海杜区近期活动安排</h2>
+        <p>活动信息由各街道与社区服务站共同维护，报名结果同步到海杜区社交网入口的个人中心，方便居民查看与提醒。</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <time datetime="2026-12-06">12月6日 · 周六</time>
+          <h3>海杜区冬季邻里手作市集</h3>
+          <p>中心广场上午十点开场，设置手作展示、旧物交换与热饮摊位。居民可在入口页查看摊位地图，现场还有志愿者引导停车。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-10">12月10日 · 周三</time>
+          <h3>清河公园慢跑团冬季集结</h3>
+          <p>慢跑团沿清河步道完成五公里路线，配速分为三组。报名需在海杜区社交网入口的跑团频道完成，名额按时段分配。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-13">12月13日 · 周六</time>
+          <h3>海杜区亲子阅读分享会</h3>
+          <p>区图书馆三楼亲子角，主题为家庭共读方法。活动提供阅读书单，家长可在入口页提前下载，减少现场排队。</p>
+        </li>
+        <li>
+          <time datetime="2026-12-20">12月20日 · 周六</time>
+          <h3>海杜区旧衣回收公益日</h3>
+          <p>四个回收点位同步开放，志愿者现场整理分类。居民提交捐赠记录后可在入口页查看积分与公益公示。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-label="海杜区社交网入口平台数据">
+    <div class="wrap">
+      <div class="band">
+        <div><strong>9</strong><span>街道分频道</span></div>
+        <div><strong>240+</strong><span>常驻兴趣小组</span></div>
+        <div><strong>98%</strong><span>活动信息准确率</span></div>
+        <div><strong>12小时</strong><span>问题反馈响应</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head" style="text-align:center;margin-inline:auto;">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faqTitle">关于海杜区社交网入口的常见问题</h2>
+        <p>以下是居民最常询问的几个问题，如果你还有其他疑问，可以在加入我们部分提交反馈。</p>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>海杜区社交网入口需要付费才能使用吗？</summary>
+          <p>基础浏览、社区动态、活动报名与留言功能对居民免费开放。部分兴趣小组的线下活动可能收取场地成本费用，费用明细会在活动详情页提前说明，并由组织者单独收取。</p>
+        </details>
+        <details>
+          <summary>忘记进入方式怎么办？</summary>
+          <p>可以在页面顶部导航回到入口指引，按设备类型选择对应说明。若不熟悉操作，前往所在街道服务中心，工作人员会协助完成首次进入并保存为浏览器书签或桌面图标。</p>
+        </details>
+        <details>
+          <summary>社区动态里的信息由谁发布？</summary>
+          <p>由各街道服务站、社区志愿者与认证居民共同维护。每条信息都带有发布来源与时间，涉及通知类内容会由服务站二次确认，确保海杜区社交网入口的信息准确可靠。</p>
+        </details>
+        <details>
+          <summary>如何申请加入某个兴趣小组？</summary>
+          <p>在社区动态中筛选对应标签即可看到小组入口，提交简短自我介绍后由小组管理员确认。未通过时页面会给出原因提示，可以稍后重新申请。</p>
+        </details>
+        <details>
+          <summary>发现信息不准确该如何反馈？</summary>
+          <p>每条动态下方都提供反馈入口，填写问题描述后系统会分配处理编号。多数反馈在十二小时内得到回应，处理进度可在个人中心查看。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="cta">
+        <p class="eyebrow">Join &amp; Contact</p>
+        <h2>现在就从海杜区社交网入口开始</h2>
+        <p>无论你是在海杜区生活、工作还是来访，海杜区社交网入口都能帮你更快地了解这里的日常。加入邻里讨论、报名感兴趣的活动，或者只是安静地浏览社区里的新变化。</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="#entry">返回入口指引</a>
+          <button class="btn btn-ghost" type="button" id="copyEntry" style="color:var(--brand-dark);border-color:var(--brand);">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>海杜区社交网入口</h3>
+        <p>海杜区本地社交与邻里互动的门户页，汇总入口指引、社区动态、活动日历与生活服务信息，让居民之间的联系更直接。</p>
+        <p>内容由各街道服务站与认证居民共同维护，每月更新入口页说明与活动安排。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#entry">入口指引</a></li>
+          <li><a href="#feed">社区动态</a></li>
+          <li><a href="#scenes">生活场景</a></li>
+          <li><a href="#calendar">活动日历</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>居民服务</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#join">加入我们</a></li>
+          <li><a href="#feed">话题筛选</a></li>
+          <li><a href="#calendar">活动报名</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>服务时间</h3>
+        <ul>
+          <li>服务窗口：周一至周六 9:00—17:30</li>
+          <li>线上反馈：每日 8:00—20:00</li>
+          <li>活动咨询：提前三日预约</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 海杜区社交网入口 · 海杜区本地社交平台</span>
+      <span>页面内容更新于 2026年12月3日</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Mobile navigation toggle */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast helper */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* Like buttons */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var countEl = btn.querySelector('.like-count');
+      var n = parseInt(countEl.textContent, 10);
+      var liked = btn.getAttribute('aria-pressed') === 'true';
+      if(liked){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('liked');
+        countEl.textContent = n - 1;
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('liked');
+        countEl.textContent = n + 1;
+      }
+    });
+  });
+
+  /* Save / favorite buttons */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.getAttribute('aria-pressed') === 'true';
+      if(saved){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('saved');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      }else{
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('saved');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏，可在个人中心查看');
+      }
+    });
+  });
+
+  /* Copy link buttons */
+  function copyText(text, btn){
+    var done = function(){
+      var origin = btn.textContent;
+      btn.textContent = '已复制 ✓';
+      showToast('链接已复制到剪贴板');
+      setTimeout(function(){ btn.textContent = origin; }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallbackCopy(text, done); });
+    }else{
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, cb){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try{ document.execCommand('copy'); cb(); }catch(e){ showToast('复制失败，请手动复制'); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(btn.getAttribute('data-copy') || location.href, btn);
+    });
+  });
+  var copyEntry = document.getElementById('copyEntry');
+  if(copyEntry){
+    copyEntry.addEventListener('click', function(){
+      copyText(location.href, copyEntry);
+    });
+  }
+
+  /* Search & tag filtering */
+  var input = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postGrid .post'));
+  var grid = document.getElementById('postGrid');
+  var activeChip = 'all';
+
+  function applyFilter(){
+    var kw = (input.value || '').trim().toLowerCase();
+    var shown = 0;
+    posts.forEach(function(post){
+      var tags = (post.getAttribute('data-tags') || '');
+      var title = (post.getAttribute('data-title') || '');
+      var text = (post.textContent || '');
+      var matchChip = (activeChip === 'all') || tags.indexOf(activeChip) !== -1;
+      var matchKw = (kw === '') || title.toLowerCase().indexOf(kw) !== -1 || tags.toLowerCase().indexOf(kw) !== -1 || text.toLowerCase().indexOf(kw) !== -1;
+      var ok = matchChip && matchKw;
+      post.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    var empty = document.getElementById('emptyNote');
+    if(shown === 0){
+      if(!empty){
+        empty = document.createElement('p');
+        empty.id = 'emptyNote';
+        empty.className = 'empty-note';
+        empty.textContent = '没有找到匹配的社区动态，试试更换关键词或切换标签。';
+        grid.appendChild(empty);
+      }
+    }else if(empty){
+      empty.remove();
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      activeChip = chip.getAttribute('data-chip');
+      applyFilter();
+    });
+  });
+  searchBtn.addEventListener('click', function(){
+    applyFilter();
+    if(input.value.trim() === ''){ showToast('请输入关键词后再搜索'); }
+  });
+  input.addEventListener('input', function(){
+    if(input.value.trim() === ''){ applyFilter(); }
+  });
+  input.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  /* Back to top */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "#website",
+      "name": "海杜区社交网入口",
+      "url": "https://haidu-social.example/entry",
+      "inLanguage": "zh-CN",
+      "description": "海杜区社交网入口是海杜区本地社交与邻里互动的一站式门户，提供入口指引、社区动态、活动报名与生活服务信息。"
+    },
+    {
+      "@type": "Organization",
+      "@id": "#organization",
+      "name": "海杜区社交网入口",
+      "description": "海杜区本地社交平台，服务海杜区居民与周边社区。",
+      "areaServed": "海杜区"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "海杜区社交网入口需要付费才能使用吗？",
+          "acceptedAnswer": {"@type": "Answer", "text": "基础浏览、社区动态、活动报名与留言功能对居民免费开放，部分线下活动按场地成本单独收取费用。"}
+        },
+        {
+          "@type": "Question",
+          "name": "忘记进入方式怎么办？",
+          "acceptedAnswer": {"@type": "Answer", "text": "可回到入口指引按设备类型选择说明，或前往街道服务中心由工作人员协助完成首次进入。"}
+        },
+        {
+          "@type": "Question",
+          "name": "社区动态里的信息由谁发布？",
+          "acceptedAnswer": {"@type": "Answer", "text": "由街道服务站、社区志愿者与认证居民共同维护，通知类内容经服务站二次确认。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
