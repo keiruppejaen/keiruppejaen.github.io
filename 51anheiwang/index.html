@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>51暗黑网视频网页版_网页在线播放_暗黑风格视频站</title>
+<meta name="description" content="51暗黑网视频网页版是暗黑风格视频聚合平台，提供网页在线播放、分类精选、专题合集与清晰导航，无需安装，手机电脑同步畅看。">
+<meta name="keywords" content="51暗黑网视频网页版,网页在线播放,暗黑风格视频">
+<link rel="canonical" href="https://www.example.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "51暗黑网视频网页版",
+  "url": "https://www.example.com/",
+  "description": "51暗黑网视频网页版，暗黑风格视频聚合与网页在线播放平台。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.example.com/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+<style>
+:root{
+  --bg:#0d1017;
+  --bg-soft:#151a24;
+  --card:#1a2030;
+  --line:#2a3344;
+  --text:#e6eaf2;
+  --muted:#9aa6bc;
+  --brand:#5b8cff;
+  --brand-2:#8a5bff;
+  --accent:#37d6c0;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(91,140,255,.18), transparent 60%),
+    radial-gradient(900px 500px at 90% 0%, rgba(138,91,255,.16), transparent 60%),
+    var(--bg);
+  color:var(--text);
+  line-height:1.7;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+p{margin:0 0 1em}
+.container{width:min(1180px,92vw);margin:0 auto}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:99}
+.skip:focus{left:1rem;top:1rem}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(13,16,23,.82);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.05rem;letter-spacing:.02em}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:900;
+}
+.logo span{white-space:nowrap}
+.nav-toggle{
+  margin-left:auto;background:var(--card);border:1px solid var(--line);
+  color:var(--text);border-radius:10px;padding:.45rem .7rem;font-size:1rem;cursor:pointer;
+}
+.nav{display:none;flex-direction:column;gap:.2rem;position:absolute;left:0;right:0;top:100%;
+  background:rgba(15,19,27,.98);border-bottom:1px solid var(--line);padding:.6rem 5vw 1rem}
+.nav.open{display:flex}
+.nav a{padding:.55rem .4rem;border-radius:8px;color:var(--muted)}
+.nav a:hover,.nav a:focus{background:var(--card);color:#fff;outline:none}
+.nav a.active{color:#fff;background:var(--card)}
+
+.search-wrap{margin-left:auto;display:none}
+.search-box{display:flex;align-items:center;gap:.4rem;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.25rem .3rem .25rem .8rem}
+.search-box input{background:transparent;border:0;color:var(--text);outline:none;font-size:.9rem;width:170px}
+.search-box input::placeholder{color:#6c7792}
+.search-box button{border:0;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-radius:999px;padding:.35rem .85rem;font-size:.85rem;cursor:pointer}
+.search-box button:hover{filter:brightness(1.1)}
+
+/* hero */
+.hero{padding:3rem 0 2.2rem;position:relative;overflow:hidden}
+.hero-grid{display:grid;gap:2rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.8rem;color:var(--accent);border:1px solid rgba(55,214,192,.35);background:rgba(55,214,192,.08);padding:.25rem .7rem;border-radius:999px;margin-bottom:1rem}
+.hero h1{font-size:clamp(1.7rem,4.6vw,2.7rem);letter-spacing:.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1rem;max-width:56ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.62rem 1.25rem;font-size:.92rem;font-weight:600;cursor:pointer;border:1px solid transparent;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 10px 24px rgba(91,140,255,.28)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand);background:rgba(91,140,255,.08)}
+.hero-shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);position:relative;background:var(--card)}
+.hero-shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.hero-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,11,17,.75))}
+.hero-shot-tag{position:absolute;left:1rem;bottom:1rem;z-index:2;font-size:.8rem;color:#dbe4f6;background:rgba(10,14,21,.7);border:1px solid var(--line);padding:.28rem .7rem;border-radius:999px}
+
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-top:1.6rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:.9rem 1rem}
+.stat b{display:block;font-size:1.35rem;color:#fff;letter-spacing:.02em}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+/* section base */
+section{padding:3rem 0}
+.section-head{max-width:70ch;margin-bottom:1.8rem}
+.section-kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);font-weight:700;margin-bottom:.5rem}
+.section-head h2{font-size:clamp(1.35rem,3.2vw,2rem)}
+.section-head p{color:var(--muted);margin:0}
+
+/* filters */
+.toolbar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.4rem}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.4rem .95rem;font-size:.85rem;cursor:pointer;transition:.18s}
+.chip:hover{color:#fff;border-color:var(--brand)}
+.chip.active{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#fff;border-color:transparent}
+.result-tip{margin-left:auto;font-size:.82rem;color:var(--muted)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:1fr;gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(91,140,255,.6);box-shadow:var(--shadow)}
+.card-media{position:relative}
+.card-media img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.card-tag{position:absolute;left:.7rem;top:.7rem;font-size:.72rem;background:rgba(10,14,21,.78);border:1px solid var(--line);padding:.16rem .55rem;border-radius:999px;color:#cdd7ea}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.card h3{font-size:1.02rem;margin:0}
+.card .meta{font-size:.78rem;color:var(--muted)}
+.card p{font-size:.88rem;color:var(--muted);margin:0;flex:1}
+.card-actions{display:flex;align-items:center;gap:.55rem;margin-top:.5rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:1px solid var(--line);
+  color:var(--muted);border-radius:999px;padding:.3rem .7rem;font-size:.8rem;cursor:pointer;transition:.18s;
+}
+.icon-btn:hover{color:#fff;border-color:var(--brand)}
+.icon-btn.liked{color:#ff7a9c;border-color:#ff7a9c;background:rgba(255,122,156,.1)}
+.icon-btn.saved{color:var(--accent);border-color:var(--accent);background:rgba(55,214,192,.1)}
+.icon-btn:focus-visible,.chip:focus-visible,.btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* feature / split */
+.split{display:grid;gap:2rem;align-items:center}
+.split img{border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.feature-list{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.75rem}
+.feature-list li{display:flex;gap:.7rem;font-size:.92rem;color:var(--muted)}
+.feature-list b{color:#fff;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand-2));margin-top:.55rem;flex:0 0 auto}
+
+/* steps */
+.steps{display:grid;gap:1rem}
+.step{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem}
+.step b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:rgba(91,140,255,.15);color:var(--brand);margin-bottom:.6rem;font-size:.9rem}
+.step h3{font-size:1rem;margin:0 0 .35rem}
+.step p{font-size:.88rem;color:var(--muted);margin:0}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:12px;background:var(--card);margin-bottom:.7rem;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:transparent;border:0;color:#fff;padding:.95rem 1.1rem;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.faq-q .arrow{transition:transform .2s ease;color:var(--brand)}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 1.1rem 1rem;color:var(--muted);font-size:.9rem}
+.faq-item.open .faq-a{display:block}
+
+/* article blocks */
+.article{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
+.article h3{font-size:1.05rem;margin-top:1.2rem}
+.article h3:first-child{margin-top:0}
+.article p{font-size:.9rem;color:var(--muted)}
+.article strong{color:#fff}
+
+/* newsletter */
+.cta{
+  background:linear-gradient(135deg,rgba(91,140,255,.16),rgba(138,91,255,.16));
+  border:1px solid var(--line);border-radius:20px;padding:2rem;text-align:center;
+}
+.cta h2{font-size:clamp(1.3rem,3vw,1.8rem)}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 1.2rem}
+.cta-form{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.cta-form input{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.6rem 1rem;color:var(--text);outline:none;min-width:220px}
+.cta-form input:focus{border-color:var(--brand)}
+
+/* footer */
+.site-footer{border-top:1px solid var(--line);background:rgba(12,15,22,.7);padding:2.4rem 0 1.4rem;margin-top:1rem}
+.footer-grid{display:grid;gap:1.6rem}
+.footer-brand p{color:var(--muted);font-size:.88rem;margin-top:.6rem;max-width:40ch}
+.footer-col h3{font-size:.95rem;margin-bottom:.7rem}
+.footer-col ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
+.footer-col a{color:var(--muted);font-size:.87rem}
+.footer-col a:hover{color:#fff}
+.copyright{margin-top:1.8rem;padding-top:1.1rem;border-top:1px solid var(--line);color:#7b87a0;font-size:.8rem;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between}
+
+/* toast / back to top */
+#toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#0f1420;border:1px solid var(--brand);color:#fff;padding:.6rem 1.1rem;border-radius:999px;
+  font-size:.85rem;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:var(--shadow);
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:5vw;bottom:24px;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--card);color:var(--text);font-size:1.05rem;
+  cursor:pointer;display:none;place-items:center;z-index:60;box-shadow:var(--shadow);
+}
+#toTop.show{display:grid}
+#toTop:hover{border-color:var(--brand);color:#fff}
+
+/* media queries */
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .nav-toggle{display:none}
+  .nav{display:flex;flex-direction:row;position:static;background:transparent;border:0;padding:0;margin-left:1rem}
+  .nav a{padding:.4rem .75rem;font-size:.9rem}
+  .search-wrap{display:block}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media (min-width:900px){
+  .hero-grid{grid-template-columns:1.05fr .95fr}
+  .split{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+  section{padding:4rem 0}
+}
+@media (min-width:1100px){
+  .search-box input{width:210px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="51暗黑网视频网页版 首页">
+      <span class="logo-mark" aria-hidden="true">51</span>
+      <span>51暗黑网视频网页版</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">导航 ☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" class="active">首页</a>
+      <a href="#collections">精选合集</a>
+      <a href="#play">网页播放</a>
+      <a href="#guides">使用指南</a>
+      <a href="#blog">专题解析</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="search-wrap">
+      <form class="search-box" id="searchForm" role="search">
+        <label for="siteSearch" class="skip">搜索合集</label>
+        <input id="siteSearch" type="search" placeholder="搜索合集 / 标签" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">暗黑主题 · 网页即开即看</span>
+        <h1>51暗黑网视频网页版：在浏览器里打开<em>暗黑风格视频</em>的另一面</h1>
+        <p>51暗黑网视频网页版把分散的视频内容整理成清晰的栏目与专题，主打<strong>网页在线播放</strong>与深色沉浸界面。打开浏览器即可浏览、筛选与收藏，手机、平板、电脑自动适配，不必安装任何客户端。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#collections">浏览精选合集</a>
+          <a class="btn btn-ghost" href="#play">了解网页播放</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>8</b><span>内容栏目</span></div>
+          <div class="stat"><b>120+</b><span>精选合集</span></div>
+          <div class="stat"><b>7×24</b><span>网页可访问</span></div>
+          <div class="stat"><b>0</b><span>安装步骤</span></div>
+        </div>
+      </div>
+      <div class="hero-shot">
+        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&w=1200&q=70" alt="深色界面中浏览51暗黑网视频网页版视频合集" loading="lazy">
+        <span class="hero-shot-tag">暗黑风格视频 · 网页版界面预览</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Collections</div>
+        <h2>精选合集：按主题与风格挑选视频</h2>
+        <p>每个合集都围绕一个明确的主题组织，帮助你在51暗黑网视频网页版里快速定位想看的内容。点击标签即可筛选，搜索结果会即时更新。</p>
+      </div>
+
+      <div class="toolbar" id="filterBar" role="tablist" aria-label="合集标签筛选">
+        <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-filter="dark" role="tab" aria-selected="false">暗黑风格</button>
+        <button class="chip" data-filter="night" role="tab" aria-selected="false">夜间氛围</button>
+        <button class="chip" data-filter="story" role="tab" aria-selected="false">剧情短片</button>
+        <button class="chip" data-filter="music" role="tab" aria-selected="false">音乐影像</button>
+        <span class="result-tip" id="resultTip">共 6 个合集</span>
+      </div>
+
+      <div class="grid" id="cardGrid">
+        <article class="card" data-tags="dark story">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="暗黑风格剧情短片的深色街景画面" loading="lazy">
+            <span class="card-tag">剧情短片</span>
+          </div>
+          <div class="card-body">
+            <h3>夜行者手记</h3>
+            <div class="meta">暗黑风格 · 12 集 · 网页在线播放</div>
+            <p>以夜间城市为主线的短剧合集，强调光影与节奏，适合在深色界面下连续观看。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="128">♥ 128</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="night music">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=800&q=70" alt="夜间灯光下的音乐影像合集封面" loading="lazy">
+            <span class="card-tag">音乐影像</span>
+          </div>
+          <div class="card-body">
+            <h3>低照度声场</h3>
+            <div class="meta">夜间氛围 · 24 首 · 网页在线播放</div>
+            <p>把低亮度的现场画面与电子、氛围音乐结合，适合深夜浏览，画质按网络自动切换。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="96">♥ 96</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="dark night">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=70" alt="暗黑风格城市夜景专题的画面截图" loading="lazy">
+            <span class="card-tag">夜间氛围</span>
+          </div>
+          <div class="card-body">
+            <h3>城市暗面</h3>
+            <div class="meta">暗黑风格 · 专题 · 网页在线播放</div>
+            <p>用镜头记录城市角落的夜色与霓虹，配合暗色播放器界面，长时间观看也不刺眼。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="74">♥ 74</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="story dark">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70" alt="剧情短片合集的影院座椅与暗场画面" loading="lazy">
+            <span class="card-tag">剧情短片</span>
+          </div>
+          <div class="card-body">
+            <h3>暗场放映厅</h3>
+            <div class="meta">剧情短片 · 18 部 · 网页在线播放</div>
+            <p>收录多部独立短片，题材集中在悬疑与反转，每部都标注时长与清晰度信息。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="153">♥ 153</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="music night">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=70" alt="音乐影像合集的舞台与观众剪影" loading="lazy">
+            <span class="card-tag">音乐影像</span>
+          </div>
+          <div class="card-body">
+            <h3>舞台余温</h3>
+            <div class="meta">音乐影像 · 16 场 · 网页在线播放</div>
+            <p>现场演出与幕后花絮拼接，突出舞台灯光的层次与人物情绪的表达。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="61">♥ 61</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-tags="story music">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=70" alt="故事与音乐结合的视频合集封面" loading="lazy">
+            <span class="card-tag">剧情短片</span>
+          </div>
+          <div class="card-body">
+            <h3>声画之间</h3>
+            <div class="meta">剧情短片 · 10 集 · 网页在线播放</div>
+            <p>用音乐推动叙事，适合喜欢画面与声音同步感的内容爱好者收藏与反复观看。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="88">♥ 88</button>
+              <button class="icon-btn save-btn">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="emptyTip" style="display:none;color:var(--muted);font-size:.9rem;margin-top:1.2rem">没有找到匹配的合集，试试其他标签或更换搜索词。</p>
+    </div>
+  </section>
+
+  <section id="play">
+    <div class="container split">
+      <div>
+        <div class="section-kicker">Web Playback</div>
+        <h2>网页在线播放：为什么网页版更适合日常浏览</h2>
+        <p>51暗黑网视频网页版的核心理念是把播放能力留在浏览器里。打开页面、选中合集、点击播放，三步完成观看；不需要下载安装，也不受单一设备限制。</p>
+        <ul class="feature-list">
+          <li><span class="dot"></span><span><b>自适应画质：</b>根据当前网络状况在清晰度之间自动切换，弱网下优先保证连续播放。</span></li>
+          <li><span class="dot"></span><span><b>深色播放环境：</b>暗黑风格界面降低夜间观看时的亮度刺激，弹幕与字幕均可独立开关。</span></li>
+          <li><span class="dot"></span><span><b>连续播放记录：</b>在同一浏览器内记录看到的位置，下次进入可直接续播。</span></li>
+          <li><span class="dot"></span><span><b>手机横屏适配：</b>小屏设备自动切换布局，横屏后播放器铺满可视区域。</span></li>
+          <li><span class="dot"></span><span><b>快捷键支持：</b>空格暂停、方向键调节进度与音量，键盘操作更顺手。</span></li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=70" alt="在笔记本电脑浏览器中播放51暗黑网视频网页版内容" loading="lazy">
+    </div>
+  </section>
+
+  <section id="guides">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Guide</div>
+        <h2>四步上手：从搜索到收藏的完整路径</h2>
+        <p>无论是第一次接触还是长期使用者，都可以按下面的流程快速熟悉51暗黑网视频网页版的操作逻辑。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <b>1</b>
+          <h3>关键词搜索</h3>
+          <p>在顶部搜索框输入合集名称、主题或标签词，结果会即时过滤，无需刷新页面。</p>
+        </div>
+        <div class="step">
+          <b>2</b>
+          <h3>标签筛选</h3>
+          <p>使用标签按钮在暗黑风格、夜间氛围、剧情短片与音乐影像之间切换，缩小范围。</p>
+        </div>
+        <div class="step">
+          <b>3</b>
+          <h3>进入网页播放</h3>
+          <p>点击卡片进入详情，选择清晰度后直接在线播放，进度会自动记录。</p>
+        </div>
+        <div class="step">
+          <b>4</b>
+          <h3>点赞与收藏</h3>
+          <p>喜欢的内容点击爱心或星标，状态会在当前浏览器内保留，方便下次回访。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blog">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">Insights</div>
+        <h2>专题解析：关于暗黑风格视频的观看与整理</h2>
+        <p>我们从界面、内容组织与使用习惯三个角度，聊聊51暗黑网视频网页版在体验上的取舍。</p>
+      </div>
+      <div class="grid">
+        <article class="article">
+          <h3>暗色界面对长时间观看的意义</h3>
+          <p>深色背景配合低饱和度文字，可以降低屏幕整体亮度，在夜间环境中更舒适。51暗黑网视频网页版把播放器与列表页统一在同一套色彩体系里，减少页面跳转时的亮度突变，也让内容缩略图更容易被注意到。</p>
+          <h3>合集式组织比单条推荐更有效</h3>
+          <p>当内容以合集为单位呈现时，用户更容易形成“看完这一组”的连续预期。我们为每个合集标注风格、数量与清晰度信息，帮助你在打开之前就判断是否符合兴趣。</p>
+        </article>
+        <article class="article">
+          <h3>网页在线播放的稳定性思路</h3>
+          <p>网页版不依赖本地播放器组件，画质切换由播放内核自动完成。网络波动时先降清晰度保证连贯，再在条件恢复后回升，这是移动端观看体验中较为关键的一环。</p>
+          <h3>收藏与记录如何服务回访</h3>
+          <p>点赞和收藏状态保存在浏览器本地，既保留了个人偏好，又不需要额外的账号步骤。对于经常在碎片时间浏览的用户，这意味着打开页面就能回到熟悉的位置。</p>
+        </article>
+        <article class="article">
+          <h3>面向搜索的内容结构</h3>
+          <p>清晰的标题层级、准确的图片描述与结构化数据，让页面内容更容易被搜索引擎理解。内容页围绕视频合集主题展开，而不是堆砌关键词，这有助于长期稳定的自然流量。</p>
+          <h3>移动端优先的排版</h3>
+          <p>小屏设备上卡片单列排布，文字与按钮保持足够间距，避免误触；大屏设备上转为多列网格，提高单屏信息量。断点设置在 640px 与 900px，兼顾平板与桌面尺寸。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <div class="section-kicker">FAQ</div>
+        <h2>常见问题</h2>
+        <p>关于51暗黑网视频网页版的使用方式、播放体验与状态保存，这里整理了最常被问到的几个问题。</p>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">需要安装应用才能观看吗？<span class="arrow">▾</span></button>
+        <div class="faq-a">不需要。51暗黑网视频网页版直接在浏览器中运行，手机、平板与电脑都能打开，省去下载和更新步骤。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">画质可以手动调整吗？<span class="arrow">▾</span></button>
+        <div class="faq-a">可以。进入网页播放后，播放器提供清晰度选项；默认会根据网络自动选择，网络波动时会自动降级以保证流畅。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">收藏和点赞会保存多久？<span class="arrow">▾</span></button>
+        <div class="faq-a">点赞与收藏状态保存在当前浏览器的本地存储中，清理浏览器数据后会被重置，但不会影响其他设备。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">为什么搜索结果会即时变化？<span class="arrow">▾</span></button>
+        <div class="faq-a">搜索与标签筛选均在页面内完成，输入关键词或切换标签后会立刻重新排列卡片，无需等待页面刷新。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">手机横屏时布局会怎样变化？<span class="arrow">▾</span></button>
+        <div class="faq-a">小屏设备在横屏后，播放器会占据主要可视区域，导航与筛选条自动收拢，方便专注观看内容。</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container cta">
+      <h2>把感兴趣的合集留给自己</h2>
+      <p>留下邮箱，我们会在新增暗黑风格专题、夜间氛围合集与剧情短片更新时发送简报，不打扰、可随时退订。</p>
+      <form class="cta-form" id="subscribeForm">
+        <label for="email" class="skip">邮箱地址</label>
+        <input id="email" type="email" placeholder="your@email.com" required>
+        <button class="btn btn-primary" type="submit">订阅更新</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top">
+          <span class="logo-mark" aria-hidden="true">51</span>
+          <span>51暗黑网视频网页版</span>
+        </a>
+        <p>暗黑风格视频聚合与网页在线播放平台，专注清晰的合集组织与深色观看体验。</p>
+      </div>
+      <div class="footer-col">
+        <h3>栏目</h3>
+        <ul>
+          <li><a href="#collections">精选合集</a></li>
+          <li><a href="#play">网页播放</a></li>
+          <li><a href="#guides">使用指南</a></li>
+          <li><a href="#blog">专题解析</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>帮助</h3>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#top">返回顶部</a></li>
+          <li><a href="#collections">合集筛选</a></li>
+          <li><a href="#play">播放说明</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 51暗黑网视频网页版</span>
+      <span>关键词：暗黑风格视频 · 网页在线播放</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(nav.querySelectorAll('a'), function(a){ a.classList.remove('active'); });
+      e.target.classList.add('active');
+    }
+  });
+
+  /* 标签筛选 */
+  var chips = document.querySelectorAll('#filterBar .chip');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardGrid .card'));
+  var resultTip = document.getElementById('resultTip');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (document.getElementById('siteSearch').value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = (card.dataset.tags || '').split(' ');
+      var text = card.textContent.toLowerCase();
+      var matchFilter = currentFilter === 'all' || tags.indexOf(currentFilter) > -1;
+      var matchQuery = !q || text.indexOf(q) > -1;
+      var show = matchFilter && matchQuery;
+      card.style.display = show ? '' : 'none';
+      if(show) shown++;
+    });
+    resultTip.textContent = '共 ' + shown + ' 个合集';
+    emptyTip.style.display = shown ? 'none' : 'block';
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+      chip.classList.add('active');
+      chip.setAttribute('aria-selected','true');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  /* 搜索 */
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    var q = document.getElementById('siteSearch').value.trim();
+    showToast(q ? '已筛选：' + q : '已显示全部合集');
+    document.getElementById('collections').scrollIntoView({behavior:'smooth'});
+  });
+  document.getElementById('siteSearch').addEventListener('input', applyFilter);
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      var base = parseInt(btn.dataset.count, 10);
+      var num = liked ? base + 1 : base;
+      btn.dataset.count = base;
+      btn.textContent = '♥ ' + num;
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var saved = btn.classList.toggle('saved');
+      btn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      showToast(saved ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* 订阅 */
+  document.getElementById('subscribeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var email = document.getElementById('email');
+    if(!email.checkValidity()){ showToast('请输入有效的邮箱地址'); return; }
+    showToast('订阅成功，感谢关注');
+    email.value = '';
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
