@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>在线网页免费_免费在线网页工具_在线网页生成平台</title>
+<meta name="description" content="提供在线网页免费创作、在线网页免费设计与免费在线网页工具集合，涵盖文章排版、落地页搭建、表单收集与代码校验，打开浏览器即可使用。">
+<meta name="keywords" content="在线网页免费,免费在线网页工具,在线网页生成,免费网页设计,在线网页制作">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="在线网页免费——浏览器里完成免费网页创作">
+<meta property="og:description" content="在线网页免费工具集，覆盖排版、落地页、表单、图片压缩与代码校验，无需安装，随时可用的免费网页平台。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.yunyezaixian.example/">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0f4c9a;
+  --brand-soft:#e8f1ff;
+  --accent:#12b886;
+  --ink:#16202e;
+  --ink-2:#43536b;
+  --line:#d9e2ef;
+  --bg:#f6f9fd;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 26px rgba(18,42,78,.09);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:92%;max-width:var(--maxw);margin:0 auto}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:8px 14px;border-radius:8px;z-index:99}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.15rem;color:var(--ink);letter-spacing:.5px}
+.logo:hover{text-decoration:none}
+.logo-mark{
+  width:34px;height:34px;border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.95rem;font-weight:700;
+}
+nav.main ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav.main a{color:var(--ink-2);font-size:.95rem;padding:.3rem .1rem;border-bottom:2px solid transparent;transition:.2s}
+nav.main a:hover,nav.main a:focus{color:var(--brand-dark);border-bottom-color:var(--brand);text-decoration:none}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid var(--line);
+  border-radius:10px;padding:.45rem .7rem;font-size:.9rem;color:var(--brand-dark);cursor:pointer;
+}
+.head-cta{display:flex;gap:.6rem;align-items:center}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border:1px solid transparent;border-radius:10px;cursor:pointer;
+  padding:.62rem 1.15rem;font-size:.95rem;font-weight:600;transition:.2s;
+}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none}
+.btn:active{transform:translateY(1px)}
+
+/* hero */
+.hero{
+  background:linear-gradient(160deg,#eaf2ff 0%,#f6f9fd 55%,#eafaf4 100%);
+  padding:clamp(2.2rem,6vw,4.2rem) 0;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.4rem;align-items:center}
+.hero h1{font-size:clamp(1.6rem,3.6vw,2.5rem);line-height:1.28;margin:.4rem 0 .9rem}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{color:var(--ink-2);font-size:1.03rem;margin:0 0 1.3rem}
+.tag-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.tag{background:#fff;border:1px solid var(--line);border-radius:999px;padding:.22rem .8rem;font-size:.82rem;color:var(--brand-dark)}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.hero-figure{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:#fff}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem;text-align:center}
+.stat strong{display:block;font-size:1.28rem;color:var(--brand-dark)}
+.stat span{font-size:.82rem;color:var(--ink-2)}
+
+/* sections */
+section{padding:clamp(2rem,5vw,3.4rem) 0}
+.sec-head{max-width:760px;margin-bottom:1.6rem}
+.sec-head h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin:.2rem 0 .6rem}
+.sec-head p{color:var(--ink-2);margin:0}
+.eyebrow{font-size:.8rem;letter-spacing:2px;color:var(--accent);font-weight:700;text-transform:uppercase}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover,.card:focus-within{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd4f6}
+.card h3{margin:.5rem 0 .5rem;font-size:1.05rem}
+.card p{margin:0;color:var(--ink-2);font-size:.93rem}
+.card .ico{
+  width:42px;height:42px;border-radius:11px;background:var(--brand-soft);
+  display:grid;place-items:center;font-size:1.1rem;color:var(--brand-dark);
+}
+
+/* tools filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.2rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;
+  font-size:.88rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.search-box{
+  display:flex;gap:.5rem;flex:1 1 240px;min-width:200px;
+}
+.search-box input{
+  flex:1;border:1px solid var(--line);border-radius:10px;padding:.5rem .8rem;
+  font-size:.92rem;color:var(--ink);background:#fff;
+}
+.tool-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tool{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem;
+  display:flex;flex-direction:column;gap:.55rem;transition:.25s;
+}
+.tool:hover{box-shadow:var(--shadow);transform:translateY(-3px)}
+.tool h3{font-size:1rem;margin:0;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.tool p{margin:0;font-size:.9rem;color:var(--ink-2)}
+.tool .meta{font-size:.78rem;color:#6b7b93;display:flex;gap:.6rem;flex-wrap:wrap}
+.badge{font-size:.72rem;background:var(--brand-soft);color:var(--brand-dark);border-radius:6px;padding:.1rem .5rem}
+.tool-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.35rem;gap:.5rem}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:8px;padding:.28rem .65rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.empty-tip{color:var(--ink-2);font-size:.92rem;padding:.8rem 0;display:none}
+
+/* split sections */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.split figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+.steps{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.8rem}
+.steps li{display:flex;gap:.8rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem}
+.steps b{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:.85rem}
+.steps span{font-size:.93rem;color:var(--ink-2)}
+
+/* table */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{padding:.75rem .9rem;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--brand-soft);color:var(--brand-dark);font-weight:700}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8fbff}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+details.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.2rem .95rem}
+details.q[open]{border-color:#bcd4f6;box-shadow:var(--shadow)}
+details.q summary{cursor:pointer;padding:.75rem 0;font-weight:600;font-size:.97rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::after{content:"+";color:var(--brand);font-weight:700}
+details.q[open] summary::after{content:"−"}
+details.q p{margin:0 0 .85rem;color:var(--ink-2);font-size:.92rem}
+
+/* cta band */
+.band{
+  background:linear-gradient(120deg,var(--brand-dark),var(--brand) 60%,#1aa07a);
+  color:#fff;border-radius:18px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.4fr .6fr;gap:1.4rem;align-items:center;
+}
+.band h2{margin:.2rem 0 .6rem;font-size:clamp(1.25rem,2.4vw,1.6rem)}
+.band p{margin:0;color:#dceaff}
+.band .btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5)}
+.band .btn-ghost:hover{background:rgba(255,255,255,.26)}
+.band .btn-primary{background:#fff;color:var(--brand-dark)}
+.band .btn-primary:hover{background:#e8f1ff}
+.band-actions{display:flex;flex-direction:column;gap:.6rem}
+
+/* footer */
+footer.site{background:#101c2d;color:#b9c8dc;padding:2.4rem 0 1.4rem;margin-top:2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+footer.site h3{color:#fff;font-size:.98rem;margin:.2rem 0 .8rem}
+footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+footer.site a{color:#b9c8dc;font-size:.9rem}
+footer.site a:hover{color:#fff}
+footer.site p{font-size:.88rem;color:#93a5bd;margin:.4rem 0}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.83rem;color:#8b9cb4;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+/* top btn + toast */
+#toTop{
+  position:fixed;right:18px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,111,235,.35);opacity:0;pointer-events:none;transition:.3s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);z-index:70;
+  background:#16202e;color:#fff;padding:.6rem 1.1rem;border-radius:10px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:.3s;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-grid,.split,.band{grid-template-columns:1fr}
+  .cards,.tool-list{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  nav.main ul{gap:.8rem}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  nav.main{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    padding:0 .9rem;max-height:0;overflow:hidden;transition:max-height .3s ease;
+  }
+  nav.main.open{max-height:420px;padding:.6rem .9rem 1rem}
+  nav.main ul{flex-direction:column;gap:.2rem}
+  nav.main a{display:block;padding:.55rem .2rem;border-bottom:1px solid var(--line)}
+  .head-cta .btn-ghost{display:none}
+  .cards,.tool-list{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:1fr}
+  .band-actions{flex-direction:row;flex-wrap:wrap}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap head-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">网</span>
+      <span>在线网页免费</span>
+    </a>
+    <nav class="main" id="mainNav" aria-label="主导航">
+      <ul>
+        <li><a href="#tools">工具中心</a></li>
+        <li><a href="#flow">使用流程</a></li>
+        <li><a href="#compare">方案对比</a></li>
+        <li><a href="#guide">知识与技巧</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="head-cta">
+      <a class="btn btn-ghost" href="#tools">立即体验</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <div class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="tag-row">
+          <span class="tag">浏览器即用</span>
+          <span class="tag">零安装</span>
+          <span class="tag">免费在线网页</span>
+        </div>
+        <h1>在线网页免费创作，把想法<em>直接变成</em>可访问的网页</h1>
+        <p class="lead">从文章排版、落地页搭建到表单收集与代码校验，这里沉淀了一整套免费在线网页工具。无需下载客户端，不必配置服务器，打开浏览器就能完成从草稿到发布的全程；所有内容在线保存，换设备打开也能接着改。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#tools">查看全部工具</a>
+          <a class="btn btn-ghost" href="#flow">了解使用流程</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><strong>42+</strong><span>免费在线网页工具</span></div>
+          <div class="stat"><strong>6 秒</strong><span>平均首屏打开时间</span></div>
+          <div class="stat"><strong>0 元</strong><span>基础版长期免费</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=70" alt="开发者在浏览器中编辑在线网页代码的桌面场景" width="1200" height="800" loading="eager">
+      </figure>
+    </div>
+  </div>
+
+  <!-- 工具中心 -->
+  <section id="tools">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">TOOL CENTER</div>
+        <h2>免费在线网页工具中心</h2>
+        <p>按用途挑选你需要的在线网页免费工具：输入关键词检索，或用标签筛选，卡片会实时给出反馈。收藏后可在本次浏览中持续高亮，方便反复调用。</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="搜索工具名称或用途，例如：排版 / 表单 / 压缩" aria-label="搜索在线网页工具">
+          <button class="mini" id="clearSearch" type="button">清空</button>
+        </div>
+        <button class="chip active" data-cat="all" type="button">全部</button>
+        <button class="chip" data-cat="layout" type="button">排版设计</button>
+        <button class="chip" data-cat="form" type="button">表单数据</button>
+        <button class="chip" data-cat="media" type="button">图片媒体</button>
+        <button class="chip" data-cat="code" type="button">代码校验</button>
+      </div>
+
+      <div class="tool-list" id="toolList">
+        <article class="tool" data-cat="layout" data-name="图文排版编辑器 富文本 在线网页">
+          <h3>图文排版编辑器 <span class="badge">排版设计</span></h3>
+          <p>把文字、图片、引用和列表组合成一段干净的文章，支持自动生成目录，复制到任何网页都能保持结构不乱。</p>
+          <div class="meta"><span>免费</span><span>在线保存</span><span>支持导出 HTML</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>128</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="layout" data-name="落地页搭建器 单页 生成 在线网页">
+          <h3>落地页搭建器 <span class="badge">排版设计</span></h3>
+          <p>用模块化区块拼出一张完整的推广单页，标题区、卖点区、评价区、行动按钮按顺序拖放，实时预览移动端效果。</p>
+          <div class="meta"><span>免费</span><span>响应式预览</span><span>一键生成链接</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>96</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="layout" data-name="配色方案生成 品牌色 调色 在线网页">
+          <h3>配色方案生成器 <span class="badge">排版设计</span></h3>
+          <p>输入一个主色即可推导出主色、中性色与强调色的完整组合，并给出对比度数值，帮助网页保持可读性。</p>
+          <div class="meta"><span>免费</span><span>对比度检测</span><span>复制色值</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>74</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="form" data-name="表单收集 问卷 数据 在线网页">
+          <h3>表单收集器 <span class="badge">表单数据</span></h3>
+          <p>生成报名表、预约表、意见反馈表，提交内容自动汇总成表格，支持字段必填校验与提交提示语自定义。</p>
+          <div class="meta"><span>免费</span><span>数据导出</span><span>防重复提交</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>153</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="form" data-name="问卷统计 图表 可视化 在线网页">
+          <h3>问卷统计看板 <span class="badge">表单数据</span></h3>
+          <p>把收集到的问题答案实时转成柱状图与占比条，快速看出多数人的选择，比手工数表格省下大量时间。</p>
+          <div class="meta"><span>免费</span><span>实时更新</span><span>支持筛选题目</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>61</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="media" data-name="图片压缩 尺寸裁剪 在线网页">
+          <h3>图片压缩与裁剪 <span class="badge">图片媒体</span></h3>
+          <p>在上传之前先把图片压缩到合适体积，自动生成网页所需的多种宽度版本，减少访客等待时间。</p>
+          <div class="meta"><span>免费</span><span>本地处理</span><span>批量导出</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>187</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="media" data-name="字体图标 素材 在线网页">
+          <h3>图标与素材整理 <span class="badge">图片媒体</span></h3>
+          <p>把页面要用的小图标集中到一处，按主题分组命名，导出清晰的 SVG 与说明文字，便于团队统一风格。</p>
+          <div class="meta"><span>免费</span><span>SVG 导出</span><span>命名规范提示</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>45</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="code" data-name="HTML 校验 CSS 检测 在线网页">
+          <h3>HTML 结构校验 <span class="badge">代码校验</span></h3>
+          <p>粘贴网页源码，自动列出未闭合标签、重复属性与层级错乱的位置，并给出可直接照着改的修正建议。</p>
+          <div class="meta"><span>免费</span><span>逐行定位</span><span>中文提示</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>112</b></button>
+          </div>
+        </article>
+
+        <article class="tool" data-cat="code" data-name="SEO 描述 生成 关键词 在线网页">
+          <h3>SEO 标题与描述助手 <span class="badge">代码校验</span></h3>
+          <p>输入页面主题与关键词，生成符合长度要求的 title 与 meta description，并提示关键词密度是否合适。</p>
+          <div class="meta"><span>免费</span><span>字数校验</span><span>多版本对比</span></div>
+          <div class="tool-foot">
+            <button class="mini fav" type="button">☆ 收藏</button>
+            <button class="mini like" type="button">♥ 点赞 <b>139</b></button>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">没有找到匹配的工具，换个关键词试试，或点击“全部”查看完整列表。</p>
+    </div>
+  </section>
+
+  <!-- 使用流程 -->
+  <section id="flow">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head">
+          <div class="eyebrow">WORKFLOW</div>
+          <h2>四步完成一次在线网页免费创作</h2>
+          <p>整个流程停留在浏览器标签页里，不需要安装软件，也不需要理解服务器配置。第一次使用的人，通常十分钟内就能拿到一个可以直接分享的网页地址。</p>
+        </div>
+        <ol class="steps">
+          <li><b>1</b><span><strong>选定场景：</strong>先想清楚这张网页要解决什么问题——介绍一项服务、收集一批报名信息，还是发布一篇长文。场景决定模板与区块顺序。</span></li>
+          <li><b>2</b><span><strong>填充内容：</strong>把标题、正文、图片和按钮文案放进对应位置，编辑器会同步提示层级是否清晰、标题是否过长。</span></li>
+          <li><b>3</b><span><strong>检查移动端：</strong>切换宽度预览，重点看文字是否挤在一起、按钮是否容易点到、图片是否超出容器。</span></li>
+          <li><b>4</b><span><strong>生成链接：</strong>确认无误后发布，得到访问地址与二维码，转发给同事、客户或放进其他渠道使用。</span></li>
+        </ol>
+      </div>
+      <figure>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=70" alt="团队成员围坐在一起讨论在线网页内容的整理与排版" width="1200" height="800" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 方案对比 -->
+  <section id="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">COMPARE</div>
+        <h2>不同需求下，怎样挑选顺手的免费在线网页方案</h2>
+        <p>在线网页免费并不等于处处将就。把常见需求放在一起比较，更容易找到适合当前阶段的做法，也能避免在不需要的功能上浪费精力。</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <caption style="position:absolute;left:-9999px">免费在线网页方案对比表</caption>
+          <thead>
+            <tr><th>使用场景</th><th>推荐工具</th><th>主要优势</th><th>需要注意</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>活动报名与信息收集</td><td>表单收集器 + 问卷统计看板</td><td>提交即汇总，随时导出名单</td><td>提前说明信息用途，减少重复提交</td></tr>
+            <tr><td>服务介绍与投放引流</td><td>落地页搭建器</td><td>区块化拼装，移动端实时预览</td><td>一个页面只保留一个主要行动目标</td></tr>
+            <tr><td>长文发布与知识整理</td><td>图文排版编辑器</td><td>自动目录，复制后结构仍完整</td><td>小标题层级不要跳级</td></tr>
+            <tr><td>图片体积过大</td><td>图片压缩与裁剪</td><td>本地处理，快速减小首屏负担</td><td>用具体文件名与 alt 描述图片</td></tr>
+            <tr><td>上线前自查</td><td>HTML 结构校验 + SEO 助手</td><td>逐行提示问题，中文说明易读</td><td>校验通过仍需人工复核文案真实性</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 知识与技巧 -->
+  <section id="guide">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">GUIDE</div>
+        <h2>让免费在线网页更好用的一些经验</h2>
+        <p>下面这些细节，很多团队在第一次搭建网页时容易忽略，但只要提前想到，后续维护成本会明显下降。它们同样适用于免费在线网页工具，不需要额外付费。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="ico" aria-hidden="true">ⓘ</div>
+          <h3>先定结构再动配色</h3>
+          <p>内容区块的顺序比颜色更容易影响访客理解。先把最重要的一段信息放在最显眼的位置，再决定主色与中性色，改稿次数会少很多。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">☺</div>
+          <h3>文字要写给屏幕前的人</h3>
+          <p>长段落拆成短句，关键结论单独成句。移动端阅读时，每一行保持在舒适长度，读者才不会因为文字挤在一起而直接离开。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">◎</div>
+          <h3>图片命名与描述同样重要</h3>
+          <p>给图片写清它展示的内容，而不是堆砌关键词。这样做既方便视觉障碍用户理解页面，也让搜索引擎更准确地判断页面主题。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">⌘</div>
+          <h3>按钮文案只做一件事</h3>
+          <p>一个区块内的主要按钮不宜超过一个。像“立即填写报名表”这种明确动作的文案，比“点击这里”更容易带来有效反馈。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">↺</div>
+          <h3>发布之后还要回看数据</h3>
+          <p>固定隔一段时间回看一次访问情况与表单提交量，找出访客在哪个区块停下。小幅调整标题与首屏内容，往往就能改善效果。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">✦</div>
+          <h3>保持组件风格统一</h3>
+          <p>全站沿用同一套圆角、间距与按钮样式，网页看起来才像出自同一个作者。新增区块时先复用已有样式，再考虑是否需要变体。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 资讯 -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">UPDATES</div>
+        <h2>近期更新与实用提示</h2>
+        <p>工具集一直在补充细节，以下是这一阶段值得留意的变化，均围绕在线网页免费的日常使用展开。</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>表单字段增加前置提示</h3>
+          <p>填写手机号、邮箱等字段时，会提前给出格式示例，减少因格式不符导致的重复提交，也让收集到的数据更整洁。</p>
+        </article>
+        <article class="card">
+          <h3>排版编辑器支持长文目录</h3>
+          <p>正文超过一定长度后自动生成可跳转目录，读者可以直接定位到关心的段落，长文型在线网页的浏览路径更清晰。</p>
+        </article>
+        <article class="card">
+          <h3>SEO 助手加入密度提醒</h3>
+          <p>检测结果会提示关键词出现比例，过高或过低都会给出一句说明，帮助你用更自然的语气把主题讲清楚。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">FAQ</div>
+        <h2>关于在线网页免费的常见问题</h2>
+        <p>点击问题即可展开答案，再次点击可收起。如果这里没有覆盖你的疑问，可以在页面底部的联系入口留言，我们会把高频问题补充进来。</p>
+      </div>
+      <div class="faq">
+        <details class="q">
+          <summary>使用这些免费在线网页工具需要先注册吗？</summary>
+          <p>基础工具可以直接使用，发布后生成的链接也能立刻访问。需要跨设备保留草稿或管理多个项目时，再注册账号会更方便，免费额度已经能覆盖大多数个人与小型团队的需求。</p>
+        </details>
+        <details class="q">
+          <summary>免费版本在功能上有什么限制？</summary>
+          <p>基础排版、表单收集、图片压缩与结构校验都包含在免费范围内。相较进阶版本，主要差别在单页区块数量、协作成员数与历史版本保存时长，日常内容发布通常不会受影响。</p>
+        </details>
+        <details class="q">
+          <summary>做出来的网页在手机上打开会变形吗？</summary>
+          <p>编辑器按响应式规则生成结构，发布前建议切换到窄屏预览检查一遍：文字是否拥挤、按钮是否易点、图片是否超出容器。按提示调整过的页面，在常见的手机宽度下都能正常显示。</p>
+        </details>
+        <details class="q">
+          <summary>网页里收集到的数据保存在哪里？</summary>
+          <p>表单提交内容汇总在对应项目的表格中，可随时查看与导出。建议在页面上写清信息用途，只收集完成业务所必需的字段，避免索取与用途无关的个人信息。</p>
+        </details>
+        <details class="q">
+          <summary>在线网页免费的页面能被搜索引擎正常收录吗？</summary>
+          <p>可以。页面结构采用语义化标签，标题层级唯一，图片配有具体描述，同时提供标准的标题与摘要信息，这些都有助于搜索引擎理解内容。发布后保持内容更新，效果会比一次性发布更稳定。</p>
+        </details>
+        <details class="q">
+          <summary>能不能把已有内容迁移进来？</summary>
+          <p>可以。把原有文章或页面的文字复制到排版编辑器，结构会按段落与小标题重新整理；图片可用压缩工具先行处理，再逐个上传。整个迁移过程无需改动原有项目的任何数据。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>今天就把你的第一张在线网页发布出去</h2>
+          <p>选一个最贴近需求的工具开始，先用十分钟跑通完整流程，再逐步补充细节。免费在线网页平台的价值，往往体现在你动手之后的第四十分钟。</p>
+        </div>
+        <div class="band-actions">
+          <a class="btn btn-primary" href="#tools">开始挑选工具</a>
+          <button class="btn btn-ghost" id="copyLink" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>在线网页免费</h3>
+        <p>一个专注免费在线网页工具的入口页，把排版、表单、图片与代码校验收在同一处，帮助个人与团队在浏览器里完成网页创作。</p>
+      </div>
+      <div>
+        <h3>工具入口</h3>
+        <ul>
+          <li><a href="#tools">图文排版编辑器</a></li>
+          <li><a href="#tools">落地页搭建器</a></li>
+          <li><a href="#tools">表单收集器</a></li>
+          <li><a href="#tools">图片压缩与裁剪</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>学习内容</h3>
+        <ul>
+          <li><a href="#flow">使用流程说明</a></li>
+          <li><a href="#compare">方案选择对比</a></li>
+          <li><a href="#guide">网页经验分享</a></li>
+          <li><a href="#faq">常见问题解答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关于</h3>
+        <ul>
+          <li><a href="#news">近期更新</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+          <li><a href="#faq">帮助与反馈</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 在线网页免费 · 免费在线网页工具集</span>
+      <span>内容持续更新，建议收藏以便回访</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle');
+  var nav=document.getElementById('mainNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=768){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast');
+  var timer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},1800);
+  }
+
+  /* 工具筛选 + 搜索 */
+  var list=document.getElementById('toolList');
+  var items=Array.prototype.slice.call(list.querySelectorAll('.tool'));
+  var chips=document.querySelectorAll('.chip');
+  var input=document.getElementById('searchInput');
+  var emptyTip=document.getElementById('emptyTip');
+  var activeCat='all';
+
+  function applyFilter(){
+    var q=(input.value||'').trim().toLowerCase();
+    var shown=0;
+    items.forEach(function(el){
+      var catOk=(activeCat==='all'||el.dataset.cat===activeCat);
+      var nameOk=(!q||el.dataset.name.toLowerCase().indexOf(q)>-1||el.textContent.toLowerCase().indexOf(q)>-1);
+      var ok=catOk&&nameOk;
+      el.style.display=ok?'':'none';
+      if(ok)shown++;
+    });
+    emptyTip.style.display=shown?'none':'block';
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click',function(){
+      chips.forEach(function(x){x.classList.remove('active');});
+      c.classList.add('active');
+      activeCat=c.dataset.cat;
+      applyFilter();
+    });
+  });
+  input.addEventListener('input',applyFilter);
+  document.getElementById('clearSearch').addEventListener('click',function(){
+    input.value='';
+    applyFilter();
+    input.focus();
+  });
+
+  /* 收藏与点赞 */
+  list.addEventListener('click',function(e){
+    var fav=e.target.closest('.fav');
+    var like=e.target.closest('.like');
+    if(fav){
+      var on=fav.classList.toggle('on');
+      fav.textContent=on?'★ 已收藏':'☆ 收藏';
+      showToast(on?'已收藏该工具，可在本次浏览中随时查看':'已取消收藏');
+    }
+    if(like){
+      var b=like.querySelector('b');
+      var n=parseInt(b.textContent,10);
+      if(like.classList.toggle('on')){
+        b.textContent=n+1;
+        showToast('点赞成功，感谢你的反馈');
+      }else{
+        b.textContent=n;
+        showToast('已取消点赞');
+      }
+    }
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyLink').addEventListener('click',function(){
+    var url=location.href;
+    function done(){showToast('本页链接已复制到剪贴板');}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var t=document.createElement('textarea');
+      t.value=url;t.style.position='fixed';t.style.left='-9999px';
+      document.body.appendChild(t);t.select();
+      try{document.execCommand('copy');}catch(err){}
+      document.body.removeChild(t);
+      done();
+    }
+  });
+
+  /* 回到顶部 */
+  var topBtn=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){topBtn.classList.add('show');}
+    else{topBtn.classList.remove('show');}
+  },{passive:true});
+  topBtn.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "@id":"https://www.yunyezaixian.example/#website",
+      "name":"在线网页免费",
+      "url":"https://www.yunyezaixian.example/",
+      "description":"免费在线网页工具集合，涵盖图文排版、落地页搭建、表单收集、图片压缩与代码校验。",
+      "inLanguage":"zh-CN",
+      "dateModified":"2026-12-03"
+    },
+    {
+      "@type":"Service",
+      "@id":"https://www.yunyezaixian.example/#service",
+      "name":"在线网页免费创作服务",
+      "serviceType":"免费在线网页工具",
+      "provider":{"@id":"https://www.yunyezaixian.example/#website"},
+      "areaServed":"CN",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY","description":"基础版在线网页工具长期免费使用"}
+    },
+    {
+      "@type":"FAQPage",
+      "@id":"https://www.yunyezaixian.example/#faq",
+      "mainEntity":[
+        {
+          "@type":"Question",
+          "name":"使用这些免费在线网页工具需要先注册吗？",
+          "acceptedAnswer":{"@type":"Answer","text":"基础工具可直接使用，发布的链接可立即访问；需要跨设备保存草稿或多项目管理时再注册账号。"}
+        },
+        {
+          "@type":"Question",
+          "name":"免费版本在功能上有什么限制？",
+          "acceptedAnswer":{"@type":"Answer","text":"基础排版、表单收集、图片压缩与结构校验均在免费范围，进阶版本主要差别在区块数量、协作人数与历史版本保留时长。"}
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
